@@ -327,6 +327,11 @@ img.av{object-fit:cover;object-position:50% 20%;background:none}
 .cl{display:block;white-space:pre}.code .c{color:#6f82ad}
 .mini ul{margin:.7rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}.mini li{margin:.35rem 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media(max-width:767px){
+body.mobile-solid-bg{background:#060B1D!important;background-image:none!important;background-attachment:scroll!important}
+body.mobile-solid-bg::before,body.mobile-solid-bg::after{display:none!important;animation:none!important}
+body.mobile-solid-bg .dots{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -560,7 +565,7 @@ const BN={about:["About me","Turning Ideas Into Scalable","Digital Solutions.","
 Object.entries(BN).forEach(([g,[e,a,c,sub]])=>{const f=document.getElementById(g),b=document.createElement("section");b.className="page banner";b.dataset.in=g;b.innerHTML=`<div class="wrap"><p class="eyebrow">${e}</p><h1>${a} <span class="ac">${c}</span></h1><p>${sub}</p></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>`;f.before(b);pages.push(b);const h=f.querySelector(".sec-head");if(h)h.remove()});
 const hd=document.createElement("div");hd.className="dots";hd.setAttribute("aria-hidden","true");hd.innerHTML="<i></i><i></i><i></i><i></i>";$("#home").appendChild(hd);
 route();
-(function(){const box=$("#bgshow");const S=IMGS.map(u=>{const d=document.createElement("div");d.className="bgs";d.style.backgroundImage='url("'+u+'")';box.appendChild(d);return d});
+(function(){const box=$("#bgshow");if(window.matchMedia("(max-width: 767px)").matches){document.body.classList.add("mobile-solid-bg");box?.remove();return;}const S=IMGS.map(u=>{const d=document.createElement("div");d.className="bgs";d.style.backgroundImage='url("'+u+'")';box.appendChild(d);return d});
 let set=[0,1,2,3],k=0;
 const dots=()=>document.querySelectorAll(".dots").forEach(d=>[...d.children].forEach((c,i)=>c.classList.toggle("on",i===k)));
 const park=()=>{S.forEach(x=>{x.getAnimations().forEach(a=>a.cancel());x.style.transform="translateX(-100%)"});S[set[0]].style.transform="none";k=0;dots()};
