@@ -327,6 +327,26 @@ img.av{object-fit:cover;object-position:50% 20%;background:none}
 .cl{display:block;white-space:pre}.code .c{color:#6f82ad}
 .mini ul{margin:.7rem 0 0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}.mini li{margin:.35rem 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* MOBILE BACKGROUND: solid midnight navy */
+@media (max-width: 767px) {
+    body {
+        background: #060B1D !important;
+        background-image: none !important;
+        background-attachment: scroll !important;
+    }
+
+    body::before,
+    body::after {
+        display: none !important;
+        animation: none !important;
+    }
+
+    .bgshow,
+    .dots {
+        display: none !important;
+    }
+}
 </style>
 </head>
 <body>
